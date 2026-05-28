@@ -1,0 +1,55 @@
+body {
+    background-color: black;
+    color: white;
+    font-family: 'Lucida Sans', Geneva, Verdana, sans-serif;
+}
+
+nav {
+    text-align: center;
+    padding: 20px 0;
+}
+
+input {
+    border: 2px solid lightgray;
+    background-color: transparent;
+    color: white;
+    border-radius: 5px;
+    padding: 8px 16px;
+    font-family: inherit;
+    width: 300px;
+}
+
+table {
+    padding-top: 25px;
+    margin: auto;
+    border-collapse: collapse;
+    width: 80%;
+}
+
+thead {
+    background-color: #333;
+}
+
+th {
+    width: 200px;
+    text-align: center;
+    padding: 12px;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #1a1a1a;
+}
+
+tbody tr:nth-child(odd) {
+    background-color: #111;
+}
+
+tbody tr:hover {
+    background-color: #2a2a2a;
+    cursor: pointer;
+}
+
+td {
+    text-align: center;
+    padding: 10px;
+}

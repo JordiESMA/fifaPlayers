@@ -48,7 +48,7 @@ nextBtn.addEventListener('click', function () {
     if (currentPage < totalPages - 1) {
         currentPage++;
         printPlayers(players);
-    }else{
+    } else {
         alert("NO MORE DATA PLAYERS");
     }
     window.scrollTo(0, 0);
@@ -58,7 +58,7 @@ const prevBtn = document.getElementById('prevBtn')
 prevBtn.addEventListener('click', function () {
     if (currentPage > 0) {
 
-        currentPage --
+        currentPage--
         printPlayers(players);
     }
     else {
@@ -68,6 +68,7 @@ prevBtn.addEventListener('click', function () {
     window.scrollTo(0, 0);
 
 })
+
 
 
 //FUNCTIONS
@@ -136,7 +137,7 @@ function printPlayers(dataPlayers) {
         //--SYNTAX--ELEMENT.CHILD(CHILD)
         //photoTd.appendChild(img);
 
-        
+
         //CLUB NAME
         const clubNameTd = document.createElement("td");
         clubNameTd.textContent = player.club_name;
@@ -171,6 +172,16 @@ function printPlayers(dataPlayers) {
         row.appendChild(potentialTd);
 
         tbody.appendChild(row);
+
+        /**
+         * Event for each player(row) redirect to his own iew
+         */
+        row.addEventListener('click', function () {
+            //in local storage we save all the data player json to a zip string and later in the
+            //html he JSON.parse to unzip it and have acces to all his data
+            localStorage.setItem('player', JSON.stringify(player));
+            window.location.href = 'player.html';
+        });
 
 
 

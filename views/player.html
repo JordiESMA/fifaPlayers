@@ -1,0 +1,104 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/styles/player.css" />
+  <title>Player</title>
+</head>
+<body>
+
+  <header id="dataPlayer">
+    <div class="player-photo">
+      <img id="playerImg" src="" alt="Player photo" onerror="this.style.display='none'" />
+    </div>
+    <div class="player-header-info">
+      <p id="playerName" class="player-name"></p>
+      <p id="playerClub" class="player-club"></p>
+    </div>
+    <div class="player-ratings">
+      <div class="rating-box">
+        <span class="rating-label">OVR</span>
+        <span id="playerOverall" class="rating-value"></span>
+      </div>
+      <div class="rating-box">
+        <span class="rating-label">POT</span>
+        <span id="playerPotential" class="rating-value"></span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <section id="infoPlayer">
+      <h2 class="section-title">Info</h2>
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="info-label">Position</span>
+          <span id="playerPosition" class="info-value"></span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Nationality</span>
+          <span id="playerNationality" class="info-value"></span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Age</span>
+          <span id="playerAge" class="info-value"></span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">League</span>
+          <span id="playerLeague" class="info-value"></span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Value</span>
+          <span id="playerValue" class="info-value"></span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Wage</span>
+          <span id="playerWage" class="info-value"></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="statsPlayer">
+      <h2 class="section-title">Stats</h2>
+      <div class="stats-list">
+        <div class="stat-row">
+          <span class="stat-label">Pace</span>
+          <div class="stat-bar"><div class="stat-fill" id="barPace"></div></div>
+          <span class="stat-num" id="numPace"></span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Shooting</span>
+          <div class="stat-bar"><div class="stat-fill" id="barShooting"></div></div>
+          <span class="stat-num" id="numShooting"></span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Passing</span>
+          <div class="stat-bar"><div class="stat-fill" id="barPassing"></div></div>
+          <span class="stat-num" id="numPassing"></span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Dribbling</span>
+          <div class="stat-bar"><div class="stat-fill" id="barDribbling"></div></div>
+          <span class="stat-num" id="numDribbling"></span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Defending</span>
+          <div class="stat-bar"><div class="stat-fill" id="barDefending"></div></div>
+          <span class="stat-num" id="numDefending"></span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Physical</span>
+          <div class="stat-bar"><div class="stat-fill" id="barPhysical"></div></div>
+          <span class="stat-num" id="numPhysical"></span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="/scripts/player.js"></script>
+</body>
+</html>

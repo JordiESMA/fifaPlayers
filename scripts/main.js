@@ -1,0 +1,209 @@
+//VARIABLES
+
+let players = [];
+
+let currentPage = 0;
+let perPage = 50;
+
+//CODE
+
+loadPlayers()
+
+//EVENTS
+
+/**
+ * Event make to filter the search for the navbar
+ */
+const input = document.getElementById('navBar');
+input.addEventListener('keydown', function (event) {
+    if (event.key === 'Enter') {
+        searchPlayers();
+    }
+});
+
+const button = document.getElementById('sendButton');
+button.addEventListener('click', function () {
+    searchPlayers();
+});
+
+/**
+ * Event to paginate for how many players from 10 o 100, we want to see in the page
+ */
+
+const paginator = document.getElementById('perPage')
+paginator.addEventListener('change', function () {
+
+    perPage = parseInt(paginator.value)
+    currentPage = 0
+    printPlayers(players)
+})
+
+/**
+ * Events to make the button page funcitonal
+ */
+
+const nextBtn = document.getElementById('nextBtn')
+nextBtn.addEventListener('click', function () {
+    const totalPages = Math.ceil(players.length / perPage);
+    if (currentPage < totalPages - 1) {
+        currentPage++;
+        printPlayers(players);
+    } else {
+        alert("NO MORE DATA PLAYERS");
+    }
+    window.scrollTo(0, 0);
+})
+
+const prevBtn = document.getElementById('prevBtn')
+prevBtn.addEventListener('click', function () {
+    if (currentPage > 0) {
+
+        currentPage--
+        printPlayers(players);
+    }
+    else {
+        alert("NO MORE DATA PLAYERS");
+
+    }
+    window.scrollTo(0, 0);
+
+})
+
+
+
+//FUNCTIONS
+/**
+ * We fetch from the json our js to later print data from the players
+ */
+function loadPlayers() {
+
+    //We get the data from the json and we put it in an other json to manipulate the data and in data we have all the players
+    fetch('../modocarrera.json')
+        .then(response => response.json())
+        .then(data => {
+
+            //For the searchs we have to have acces to all the players and we make a let variable
+            //because if yo filter names or surnames you have to load it whit that condition
+            players = data;
+
+            //-console.log("DEBUG TEST");
+            //For better code we gonna make a function that print the players with that data
+            printPlayers(data);
+        })
+}
+/**
+ * Receive all the data and make the HTML elements with he data JSON(with filter or without)
+ * @param {*} dataPlayers we have two possibilites one all the players or the filter research
+ */
+function printPlayers(dataPlayers) {
+    const tbody = document.getElementById("players");
+
+    //We clean the html because if we have been looking and later we want to search name it's going to fail
+    tbody.innerHTML = '';
+
+    //Operation to say that how  player is in that startPage
+    const startPage = currentPage * perPage;
+
+    //We order the players by her overall, if the - appears negative it's one position more
+    dataPlayers.sort((a, b) => b.overall - a.overall);
+
+
+    //Slice the result with (numPage, nunnmmPage + 20) for example to make the 21 to 40 players
+    //that will appear
+    dataPlayers.slice(startPage, startPage + perPage).forEach(player => {
+
+        //We create a const to save the data of the player and later push up to his place
+
+        //--REMINDER FOR ME--
+        //documnet.AAA to  put it in the doc tbody
+
+
+        const row = document.createElement('tr')
+
+
+        //IMG
+
+        //Now i'm not gonna to put the player photo because soFifa is blocking me, I am inestigating more
+
+        //We create an img const because is an element in other element 
+
+        //const photoTd = document.createElement("td");
+        //const img = document.createElement("img");
+
+        //We asign the json img to the table
+
+        //img.src = player.player_face_url.replace(".png", ".webp");;
+
+        //--SYNTAX--ELEMENT.CHILD(CHILD)
+        //photoTd.appendChild(img);
+
+
+        //CLUB NAME
+        const clubNameTd = document.createElement("td");
+        clubNameTd.textContent = player.club_name;
+        // NAME
+        const nameTd = document.createElement("td");
+        nameTd.textContent = player.short_name;
+        nameTd.title = "Name";
+
+        //POSITION
+        const positionTd = document.createElement("td");
+        positionTd.textContent = player.player_positions;
+
+        // AGE
+        const ageTd = document.createElement("td");
+        ageTd.textContent = player.age;
+
+        // OVERALL
+        const overallTd = document.createElement("td");
+        overallTd.textContent = player.overall;
+
+        // POTENTIAL
+        const potentialTd = document.createElement("td");
+        potentialTd.textContent = player.potential;
+
+        //APEND CHILD TO THE ROW
+
+        row.appendChild(clubNameTd);
+        row.appendChild(nameTd);
+        row.appendChild(positionTd);
+        row.appendChild(ageTd);
+        row.appendChild(overallTd);
+        row.appendChild(potentialTd);
+
+        tbody.appendChild(row);
+
+        /**
+         * Event for each player(row) redirect to his own iew
+         */
+        row.addEventListener('click', function () {
+            //in local storage we save all the data player json to a zip string and later in the
+            //html he JSON.parse to unzip it and have acces to all his data
+            localStorage.setItem('player', JSON.stringify(player));
+            window.location.href = './player.html';
+        });
+
+
+
+
+
+
+
+
+    })
+
+
+
+}
+/**
+ * We save the value of the search and we filter with .includes because we only want that players
+ */
+function searchPlayers() {
+    const search = document.getElementById('navBar').value;
+
+    const results = players.filter(player => player.short_name.toLowerCase().includes(search.toLowerCase()));
+
+    currentPage = 0;
+    printPlayers(results);
+}
+

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../styles/player.css">
+  <title>Player</title>
+</head>
+
+<body>
+
+  <div class="header">
+    <h1 id="playerName"></h1>
+    <p id="playerClub" class="club"></p>
+
+    <div class="ratings">
+      <div class="box">
+        <span>OVR</span>
+        <strong id="playerOverall"></strong>
+      </div>
+      <div class="box">
+        <span>POT</span>
+        <strong id="playerPotential"></strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="layout">
+
+    <!-- LEFT -->
+    <div class="info">
+      <h2>Info</h2>
+      <p>Position: <span id="playerPosition"></span></p>
+      <p>Nationality: <span id="playerNationality"></span></p>
+      <p>Age: <span id="playerAge"></span></p>
+      <p>League: <span id="playerLeague"></span></p>
+      <p>Value: <span id="playerValue"></span></p>
+      <p>Salary: <span id="playerSalary"></span></p>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="stats">
+      <h2>Stats</h2>
+      <p>Pace: <span id="numPace"></span></p>
+      <p>Shooting: <span id="numShooting"></span></p>
+      <p>Passing: <span id="numPassing"></span></p>
+      <p>Dribbling: <span id="numDribbling"></span></p>
+      <p>Defending: <span id="numDefending"></span></p>
+      <p>Physical: <span id="numPhysical"></span></p>
+    </div>
+
+  </div>
+
+  <script src="../scripts/player.js"></script>
+</body>
+</html>

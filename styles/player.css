@@ -1,207 +1,88 @@
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500&display=swap');
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-:root {
-  --bg: #0d0d0d;
-  --surface: #161616;
-  --border: #252525;
-  --accent: #e8ff47;
-  --text: #f0f0f0;
-  --muted: #666;
-}
-
 body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: 'Barlow', sans-serif;
-  min-height: 100vh;
+  background: #111;
+  color: #eee;
+  font-family: Arial, sans-serif;
+  padding: 20px;
 }
 
 /* HEADER */
-#dataPlayer {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  padding: 32px 40px;
-  border-bottom: 1px solid var(--border);
-  background: var(--surface);
+.header {
+  text-align: center;
+  margin-bottom: 30px;
 }
 
-.player-photo {
-  width: 90px;
-  height: 90px;
-  border-radius: 50%;
-  background: var(--border);
-  overflow: hidden;
-  flex-shrink: 0;
+.header h1 {
+  font-size: 32px;
+  margin-bottom: 5px;
+}
+
+.club {
+  color: #bbb;
+  margin-bottom: 15px;
+}
+
+.ratings {
   display: flex;
-  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.box {
+  background: #222;
+  padding: 10px 15px;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.box span {
+  font-size: 12px;
+  color: #aaa;
+}
+
+.box strong {
+  display: block;
+  font-size: 22px;
+  color: #e8ff47;
+}
+
+/* LAYOUT */
+.layout {
+  display: flex;
+  gap: 30px;
   justify-content: center;
 }
 
-.player-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+/* IZQUIERDA */
+.info, .stats {
+  background: #1a1a1a;
+  padding: 20px;
+  border-radius: 6px;
+  width: 250px;
 }
 
-.player-header-info {
-  flex: 1;
-}
-
-.player-name {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 36px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  line-height: 1;
-  margin-bottom: 6px;
-}
-
-.player-club {
-  font-size: 14px;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 2px;
-}
-
-.player-ratings {
-  display: flex;
-  gap: 12px;
-}
-
-.rating-box {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  padding: 12px 20px;
-  min-width: 70px;
-}
-
-.rating-label {
-  font-size: 10px;
-  color: var(--muted);
-  letter-spacing: 2px;
-  margin-bottom: 4px;
-}
-
-.rating-value {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 32px;
-  font-weight: 800;
-  color: var(--accent);
-}
-
-/* MAIN */
-main {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 40px;
-  display: flex;
-  flex-direction: column;
-  gap: 40px;
-}
-
-.section-title {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 20px;
-}
-
-/* INFO */
-.info-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1px;
-  background: var(--border);
-  border: 1px solid var(--border);
-}
-
-.info-item {
-  background: var(--surface);
-  padding: 16px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.info-label {
-  font-size: 10px;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-}
-
-.info-value {
-  font-family: 'Barlow Condensed', sans-serif;
+.info h2, .stats h2 {
   font-size: 18px;
-  font-weight: 600;
+  margin-bottom: 10px;
+  color: #e8ff47;
 }
 
-/* STATS */
-.stats-list {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+.info p, .stats p {
+  margin: 6px 0;
 }
 
-.stat-row {
-  display: flex;
-  align-items: center;
-  gap: 16px;
+/* COLORES SEGÚN VALOR (opcional) */
+.stats span {
+  font-weight: bold;
 }
 
-.stat-label {
-  font-size: 13px;
-  color: var(--muted);
-  min-width: 80px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
+.stats span.good {
+  color: #4caf50;
 }
 
-.stat-bar {
-  flex: 1;
-  height: 4px;
-  background: var(--border);
+.stats span.mid {
+  color: #ffc107;
 }
 
-.stat-fill {
-  height: 100%;
-  background: var(--accent);
-  transition: width 0.6s ease;
-}
-
-.stat-num {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 18px;
-  font-weight: 700;
-  min-width: 32px;
-  text-align: right;
-}
-
-/* BACK LINK */
-a.back {
-  display: inline-block;
-  margin: 20px 40px;
-  font-size: 12px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--muted);
-  text-decoration: none;
-}
-
-a.back:hover {
-  color: var(--accent);
+.stats span.bad {
+  color: #f44336;
 }

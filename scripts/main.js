@@ -78,7 +78,7 @@ prevBtn.addEventListener('click', function () {
 function loadPlayers() {
 
     //We get the data from the json and we put it in an other json to manipulate the data and in data we have all the players
-    fetch('modocarrera.json')
+    fetch('../modocarrera.json')
         .then(response => response.json())
         .then(data => {
 
@@ -180,7 +180,7 @@ function printPlayers(dataPlayers) {
             //in local storage we save all the data player json to a zip string and later in the
             //html he JSON.parse to unzip it and have acces to all his data
             localStorage.setItem('player', JSON.stringify(player));
-            window.location.href = 'player.html';
+            window.location.href = './player.html';
         });
 
 
@@ -203,6 +203,7 @@ function searchPlayers() {
 
     const results = players.filter(player => player.short_name.toLowerCase().includes(search.toLowerCase()));
 
+    currentPage = 0;
     printPlayers(results);
 }
 

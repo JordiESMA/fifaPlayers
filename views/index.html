@@ -8,8 +8,10 @@
   </head>
   <body>
     <nav>
-      <input type="text" id="navBar" placeholder="Buscar jugador..." />
+      <input type="text" id="navBar" placeholder="Buscar jugador..." autocomplete="off" />
       <button type="submit" title="Search" id="sendButton"></button>
+      <div id="suggestions"></div>
+      <button id="clearBtn" style="display: none;">Clear</button>
     </nav>
 
     <table>

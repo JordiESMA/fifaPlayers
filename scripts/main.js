@@ -1,15 +1,17 @@
-//VARIABLES
+//-----VARIABLES-----
 
+//Array for save the exactly players of all the array to later use it in variables
 let players = [];
 
+//Pagination variables
 let currentPage = 0;
 let perPage = 50;
 
-//CODE
+//-----CODE-----
 
 loadPlayers()
 
-//EVENTS
+//-----EVENTS------
 
 /**
  * Event make to filter the search for the navbar
@@ -68,10 +70,73 @@ prevBtn.addEventListener('click', function () {
     window.scrollTo(0, 0);
 
 })
+/**
+ * Eevent to appear suggestions in the input for players
+ */
+const divSuggestions = document.getElementById('suggestions')
+//The event is on the input because the action is there not in the div
+input.addEventListener('input', function () {
+    const value = input.value
+
+    const results = players.filter(player => player.short_name.toLowerCase().includes(input.value.toLowerCase()))
+
+    //For each result sliced, we add a new div with a template of his name, overall and potential
+    //and we append to the div suggestions
+    divSuggestions.innerHTML = '';
+
+    // If no results show a message, else show the 5 first results
+    if (results.length === 0) {
+        const notFoundMessage = document.createElement('p');
+        notFoundMessage.textContent = 'No players with that name, please search another';
+        divSuggestions.appendChild(notFoundMessage);
+    } else {
+        //For each result sliced, we add a new div with a template of his name, overall and potential
+        //and we append to the div suggestions
+        results.slice(0, 5).forEach(result => {
+            const playerDiv = document.createElement('div');
+            playerDiv.textContent = `${result.short_name} - ${result.overall} - ${result.potential}`;
+            // father add child 
+            divSuggestions.appendChild(playerDiv);
+
+            /**
+            * Event for each player(row) in the suggestions div redirect to his own view
+            */
+            playerDiv.addEventListener('click', function () {
+                //in local storage we save all the data player json to a zip string and later in the
+                //html he JSON.parse to unzip it and have acces to all his data
+                localStorage.setItem('player', JSON.stringify(result));
+                window.location.href = './player.html';
+            });
+        });
+    }
+});
+
+/**
+ * Event to make the clear button of the view functional
+ */
+const clearBtn = document.getElementById('clearBtn')
+
+clearBtn.addEventListener('click', function(){
+
+    //When it clicks we print another time all the players, we clean the navbar
+    //we hide the button and clena the suggestions div
+    printPlayers(players)
+    document.getElementById('navBar').value = ''
+    clearBtn.style.display = 'none'
+    divSuggestions.innerHTML = ''
+
+
+})
 
 
 
-//FUNCTIONS
+
+
+
+//-----FUNCTIONS-----
+
+//---MAIN FUNCTIONS---
+
 /**
  * We fetch from the json our js to later print data from the players
  */
@@ -93,7 +158,7 @@ function loadPlayers() {
 }
 /**
  * Receive all the data and make the HTML elements with he data JSON(with filter or without)
- * @param {*} dataPlayers we have two possibilites one all the players or the filter research
+ * @param {*} dataPlayers we have two possibilites to receive one all the players or the players filtered
  */
 function printPlayers(dataPlayers) {
     const tbody = document.getElementById("players");
@@ -183,27 +248,32 @@ function printPlayers(dataPlayers) {
             window.location.href = './player.html';
         });
 
-
-
-
-
-
-
-
     })
 
 
 
 }
+//---FUNCTIONS FOR ONE THING---
 /**
  * We save the value of the search and we filter with .includes because we only want that players
  */
 function searchPlayers() {
+    divSuggestions.innerHTML = '';
     const search = document.getElementById('navBar').value;
 
     const results = players.filter(player => player.short_name.toLowerCase().includes(search.toLowerCase()));
 
     currentPage = 0;
-    printPlayers(results);
+    if (results.length === 0) {
+        alert('No players found, try another name');
+        printPlayers(players);
+    } else {
+        printPlayers(results);
+        document.getElementById('clearBtn').style.display = 'block'
+        
+
+    }
+    document.getElementById('navBar').value = '';
+
 }
 

@@ -11,6 +11,9 @@ let perPage = 50;
 
 loadPlayers()
 
+
+
+
 //-----EVENTS------
 
 /**
@@ -73,8 +76,11 @@ prevBtn.addEventListener('click', function () {
 /**
  * Eevent to appear suggestions in the input for players
  */
+
 const divSuggestions = document.getElementById('suggestions')
+
 //The event is on the input because the action is there not in the div
+
 input.addEventListener('input', function () {
     const value = input.value
 
@@ -82,19 +88,26 @@ input.addEventListener('input', function () {
 
     //For each result sliced, we add a new div with a template of his name, overall and potential
     //and we append to the div suggestions
+   
     divSuggestions.innerHTML = '';
 
     // If no results show a message, else show the 5 first results
+   
     if (results.length === 0) {
+        
         const notFoundMessage = document.createElement('p');
         notFoundMessage.textContent = 'No players with that name, please search another';
         divSuggestions.appendChild(notFoundMessage);
+
     } else {
+
         //For each result sliced, we add a new div with a template of his name, overall and potential
         //and we append to the div suggestions
+
         results.slice(0, 5).forEach(result => {
             const playerDiv = document.createElement('div');
             playerDiv.textContent = `${result.short_name} - ${result.overall} - ${result.potential}`;
+          
             // father add child 
             divSuggestions.appendChild(playerDiv);
 
@@ -116,7 +129,7 @@ input.addEventListener('input', function () {
  */
 const clearBtn = document.getElementById('clearBtn')
 
-clearBtn.addEventListener('click', function(){
+clearBtn.addEventListener('click', function () {
 
     //When it clicks we print another time all the players, we clean the navbar
     //we hide the button and clena the suggestions div
@@ -137,24 +150,34 @@ clearBtn.addEventListener('click', function(){
 
 //---MAIN FUNCTIONS---
 
-/**
- * We fetch from the json our js to later print data from the players
- */
-function loadPlayers() {
+async function loadPlayers(params) {
+    //For better practice we are going to use await/async functions
 
-    //We get the data from the json and we put it in an other json to manipulate the data and in data we have all the players
-    fetch('../modocarrera.json')
-        .then(response => response.json())
-        .then(data => {
+    //Async -> say to the function that can wait data asynchronus
+    //Await -> promise, when you receive that data go to the next line also wait
 
-            //For the searchs we have to have acces to all the players and we make a let variable
-            //because if yo filter names or surnames you have to load it whit that condition
-            players = data;
+    //we save in variables all the awaits
+    const response = await fetch('../modocarrera.json');
 
-            //-console.log("DEBUG TEST");
-            //For better code we gonna make a function that print the players with that data
-            printPlayers(data);
-        })
+    //we say that the data is the response in json format
+    const data = await response.json()
+
+    //whent all the awaits finish we do the same like in .then()
+
+    //we fill the let variable of players with data const to later use it
+    players = data;
+    printPlayers(data);
+
+    //Call function to complete all the filter
+
+    fillFilters('filterPosition', 'player_positions');
+    fillFilters('filterLeague', 'league_name');
+    fillFilters('filterNation', 'nationality_name');
+    fillFilters('filterClub', 'club_name');
+    fillFilters('filterOverall', 'overall');
+    fillFilters('filterValue', 'value_eur');
+    fillFilters('filterPotential', 'potential');
+
 }
 /**
  * Receive all the data and make the HTML elements with he data JSON(with filter or without)
@@ -270,10 +293,36 @@ function searchPlayers() {
     } else {
         printPlayers(results);
         document.getElementById('clearBtn').style.display = 'block'
-        
+
 
     }
     document.getElementById('navBar').value = '';
+}
+//---FILTER FUNCTIONS---
+
+function filterPlayers() {
+
+}
+
+function fillFilters(selectId, field) {
+    //We have to create a map set and ... (cast)
+    //Map -> generate and array for all the players and return the field(param)
+    //Set -> look in the array and generate and iterable set with the non-repeated things
+    // ... (cast) -> to make the iterable set to an array for manipulate it
+
+    const values = [...new Set(players.map(player => player[field]))];
+
+    values.forEach(value => {
+        //for each value we create and option and with the select id of the filter
+        //we say the value is that and it have to appear this name for later filter
+
+        const option = document.createElement('option')
+        option.value = value
+        option.textContent = value
+
+        document.getElementById(selectId).appendChild(option)
+    });
+
 
 }
 

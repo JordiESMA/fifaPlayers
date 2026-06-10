@@ -8,10 +8,44 @@
   </head>
   <body>
     <nav>
-      <input type="text" id="navBar" placeholder="Buscar jugador..." autocomplete="off" />
+      <input type="text" id="navBar" placeholder="Buscar jugador..." autocomplete="off"/>
       <button type="submit" title="Search" id="sendButton"></button>
       <div id="suggestions"></div>
-      <button id="clearBtn" style="display: none;">Clear</button>
+      <button id="clearBtn" style="display: none">Clear</button>
+    </nav>
+
+    <nav id="filters">
+      <!-- We put a value to know the filter what it is, and 
+     if we won't filter byy nothing we have to put the name-->
+      <select id="filterPosition">
+        <option value="">— Positions —</option>
+      </select>
+
+      <select id="filterLeague">
+        <option value="">— Leagues —</option>
+      </select>
+
+      <select id="filterNation">
+        <option value="">— Nations —</option>
+      </select>
+
+      <select id="filterClub">
+        <option value="">— Clubs —</option>
+      </select>
+
+      <select id="filterOverall">
+        <option value="">— Overall —</option>
+      </select>
+
+      <select id="filterValue">
+        <option value="">— Value —</option>
+      </select>
+
+      <select id="filterPotential">
+        <option value="">— Potential —</option>
+      </select>
+
+      <button id="filterBtn">Apply Filters</button>
     </nav>
 
     <table>

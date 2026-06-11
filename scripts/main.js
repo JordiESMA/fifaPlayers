@@ -73,6 +73,8 @@ prevBtn.addEventListener('click', function () {
     window.scrollTo(0, 0);
 
 })
+
+
 /**
  * Eevent to appear suggestions in the input for players
  */
@@ -88,13 +90,13 @@ input.addEventListener('input', function () {
 
     //For each result sliced, we add a new div with a template of his name, overall and potential
     //and we append to the div suggestions
-   
+
     divSuggestions.innerHTML = '';
 
     // If no results show a message, else show the 5 first results
-   
+
     if (results.length === 0) {
-        
+
         const notFoundMessage = document.createElement('p');
         notFoundMessage.textContent = 'No players with that name, please search another';
         divSuggestions.appendChild(notFoundMessage);
@@ -107,7 +109,7 @@ input.addEventListener('input', function () {
         results.slice(0, 5).forEach(result => {
             const playerDiv = document.createElement('div');
             playerDiv.textContent = `${result.short_name} - ${result.overall} - ${result.potential}`;
-          
+
             // father add child 
             divSuggestions.appendChild(playerDiv);
 
@@ -141,6 +143,18 @@ clearBtn.addEventListener('click', function () {
 
 })
 
+/**
+ * Event to the button apply to send the filters 
+ */
+const filterBtn = document.getElementById('filterBtn')
+filterBtn.addEventListener('click', function () {
+    filterPlayers()
+})
+
+const filterClearBtn = document.getElementById('filterClearBtn')
+filterClearBtn.addEventListener('click', function(){
+    window.location.reload();
+})
 
 
 
@@ -170,7 +184,8 @@ async function loadPlayers(params) {
 
     //Call function to complete all the filter
 
-    fillFilters('filterPosition', 'player_positions');
+    //Position filter better auto for the positions we want.
+
     fillFilters('filterLeague', 'league_name');
     fillFilters('filterNation', 'nationality_name');
     fillFilters('filterClub', 'club_name');
@@ -281,6 +296,10 @@ function printPlayers(dataPlayers) {
  * We save the value of the search and we filter with .includes because we only want that players
  */
 function searchPlayers() {
+
+    //if the search bar is empty don't appear nothing
+    if (search === '') return;
+
     divSuggestions.innerHTML = '';
     const search = document.getElementById('navBar').value;
 
@@ -301,7 +320,32 @@ function searchPlayers() {
 //---FILTER FUNCTIONS---
 
 function filterPlayers() {
+    let filteredPlayers = players
+    console.log(filteredPlayers)
 
+
+    const filterPosition = document.getElementById('filterPosition').value.trim()
+    const filterNationality = document.getElementById('filterNation').value.trim()
+    const filterLeague = document.getElementById('filterLeague').value.trim()
+    const filterClub = document.getElementById('filterClub').value.trim()
+    const filterOverall = document.getElementById('filterOverall').value.trim()
+    const filterValue = document.getElementById('filterValue').value.trim()
+    const filterPotential = document.getElementById('filterPotential').value.trim()
+
+
+
+    //if the filter is not empty, we search in the filteredPlayers the players that in his positions include the one we filter
+    if (filterPosition != '') filteredPlayers = filteredPlayers.filter(player => player.player_positions.includes(filterPosition))
+    if (filterNationality != '') filteredPlayers = filteredPlayers.filter(player => player.nationality_name.includes(filterNationality))
+    if (filterLeague != '') filteredPlayers = filteredPlayers.filter(player => player.league_name.includes(filterLeague))
+    if (filterClub != '') filteredPlayers = filteredPlayers.filter(player => player.club_name.includes(filterClub))
+
+    //with parseInt to indicate that the string is a number    
+    if (filterOverall != '') filteredPlayers = filteredPlayers.filter(player => player.overall === parseInt(filterOverall))
+    if (filterValue != '') filteredPlayers = filteredPlayers.filter(player => player.value_eur === parseInt(filterValue))
+    if (filterPotential != '') filteredPlayers = filteredPlayers.filter(player => player.potential === parseInt(filterPotential))
+
+    printPlayers(filteredPlayers)
 }
 
 function fillFilters(selectId, field) {
